@@ -62,9 +62,9 @@ def normalize_isbn(raw: str) -> str:
 def require_text(value: str | None, label: str, max_length: int) -> str:
     text = (value or "").strip()
     if not text:
-        raise ValidationError(f"Поле «{label}» не може бути порожнім")
+        raise ValidationError(f"Поле '{label}' не може бути порожнім")
     if len(text) > max_length:
-        raise ValidationError(f"Поле «{label}» задовге (максимум {max_length} символів)")
+        raise ValidationError(f"Поле '{label}' задовге (максимум {max_length} символів)")
     return text
 
 
@@ -134,7 +134,7 @@ def normalize_phone(phone: str | None) -> str | None:
 def validate_condition(condition: str) -> None:
     if condition not in CopyCondition.ALL:
         allowed = ", ".join(CopyCondition.ALL)
-        raise ValidationError(f"Невідомий стан примірника «{condition}». Допустимі: {allowed}")
+        raise ValidationError(f"Невідомий стан примірника '{condition}'. Допустимі: {allowed}")
 
 
 def validate_pagination(limit: int, offset: int) -> None:
