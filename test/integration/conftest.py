@@ -19,6 +19,7 @@ from sqlalchemy import Engine, text
 from library.config import Settings
 from library.db import SessionFactory, create_db_engine, create_session_factory
 from library.migrate import apply_migrations, conninfo_from_settings
+from library.services.analytics_service import AnalyticsService
 from library.services.catalog_service import CatalogService
 from library.services.circulation_service import CirculationService
 from library.services.member_service import MemberService
@@ -94,3 +95,8 @@ def circulation_service(session_factory: SessionFactory, clock) -> CirculationSe
 @pytest.fixture
 def member_service(session_factory: SessionFactory, clock) -> MemberService:
     return MemberService(session_factory, clock)
+
+
+@pytest.fixture
+def analytics_service(session_factory: SessionFactory, clock) -> AnalyticsService:
+    return AnalyticsService(session_factory, clock)
