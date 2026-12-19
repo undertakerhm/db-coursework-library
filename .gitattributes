@@ -1,0 +1,7 @@
+# Скрипти, які виконуються всередині Linux-контейнерів, повинні мати LF,
+# інакше на Windows після клонування вони ламаються через CRLF.
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.py   text eol=lf
+Dockerfile text eol=lf
+*.yml  text eol=lf

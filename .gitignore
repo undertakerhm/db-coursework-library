@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Локальні налаштування
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# DBeaver
+.dbeaver/
+.project
+
+# ОС
+.DS_Store
+Thumbs.db
