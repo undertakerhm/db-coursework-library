@@ -93,6 +93,9 @@ def create_book(
             page_count=250,
             language="uk",
         )
+        # Додаємо книгу в сесію одразу: запит жанрів нижче викликає autoflush,
+        # і об'єкт поза сесією SQLAlchemy пропустив би з попередженням.
+        session.add(book)
         book.author_links = [
             BookAuthor(author=author, author_order=position)
             for position, author in enumerate(authors, start=1)
@@ -108,7 +111,6 @@ def create_book(
             )
             for _ in range(copies)
         ]
-        session.add(book)
         session.flush()
         return CreatedBook(id=book.id, copy_ids=[copy.id for copy in book.copies])
 
