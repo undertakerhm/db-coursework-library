@@ -1,0 +1,117 @@
+erDiagram
+    publishers ||--o{ books : "видає"
+    books ||--|{ book_authors : "написана"
+    authors ||--o{ book_authors : "автор"
+    books ||--|{ book_genres : "належить"
+    genres ||--o{ book_genres : "жанр"
+    books ||--o{ book_copies : "примірники"
+    membership_plans ||--o{ members : "тариф"
+    members ||--o{ loans : "бере"
+    book_copies ||--o{ loans : "видається"
+    loans ||--o{ fines : "штрафи"
+    books ||--o{ reservations : "бронюють"
+    members ||--o{ reservations : "бронює"
+    book_copies |o--o{ reservations : "відкладено"
+
+    publishers {
+        integer id PK
+        varchar name UK
+        varchar city
+        timestamptz created_at
+    }
+    authors {
+        integer id PK
+        varchar first_name
+        varchar last_name
+        smallint birth_year
+        varchar country
+        timestamptz created_at
+    }
+    genres {
+        integer id PK
+        varchar name UK
+    }
+    books {
+        integer id PK
+        char isbn UK
+        varchar title
+        integer publisher_id FK
+        smallint publication_year
+        smallint page_count
+        char language
+        text description
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    book_authors {
+        integer book_id PK, FK
+        integer author_id PK, FK
+        smallint author_order
+    }
+    book_genres {
+        integer book_id PK, FK
+        integer genre_id PK, FK
+    }
+    book_copies {
+        integer id PK
+        integer book_id FK
+        varchar inventory_number UK
+        varchar status
+        varchar condition
+        numeric price
+        date acquired_on
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    membership_plans {
+        smallint id PK
+        varchar code UK
+        varchar name
+        smallint max_active_loans
+        smallint loan_period_days
+        smallint max_renewals
+        numeric daily_fine
+        numeric annual_fee
+    }
+    members {
+        integer id PK
+        varchar card_number UK
+        varchar first_name
+        varchar last_name
+        varchar email
+        varchar phone
+        date birth_date
+        smallint plan_id FK
+        timestamptz registered_at
+        timestamptz updated_at
+        timestamptz deleted_at
+    }
+    loans {
+        bigint id PK
+        integer copy_id FK
+        integer member_id FK
+        timestamptz loaned_at
+        timestamptz due_at
+        timestamptz returned_at
+        varchar status
+        smallint renewals_count
+        integer version
+    }
+    reservations {
+        bigint id PK
+        integer book_id FK
+        integer member_id FK
+        varchar status
+        integer copy_id FK
+        timestamptz created_at
+        timestamptz ready_until
+        timestamptz closed_at
+    }
+    fines {
+        bigint id PK
+        bigint loan_id FK
+        varchar reason
+        numeric amount
+        timestamptz issued_at
+        timestamptz paid_at
+    }
