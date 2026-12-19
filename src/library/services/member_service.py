@@ -41,7 +41,7 @@ class MemberService:
         with transaction(self._session_factory) as session:
             plan = member_repository.get_plan_by_code(session, data.plan_code)
             if plan is None:
-                raise NotFoundError(f"Тарифного плану «{data.plan_code}» не існує")
+                raise NotFoundError(f"Тарифного плану '{data.plan_code}' не існує")
             if member_repository.active_email_exists(session, email):
                 raise ConflictError(f"Активний читач з email {email} уже зареєстрований")
 

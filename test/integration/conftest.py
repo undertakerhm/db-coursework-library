@@ -46,7 +46,7 @@ def test_settings() -> Settings:
     if not db_name.endswith("_test"):
         pytest.exit(
             f"Інтеграційні тести очищають базу, тому запускаються лише на базі *_test, "
-            f"а отримано «{db_name}»",
+            f"а отримано '{db_name}'",
             returncode=2,
         )
     return Settings.from_env().with_database(db_name)

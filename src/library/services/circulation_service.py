@@ -78,7 +78,7 @@ class CirculationService:
             on_hands = loan_repository.count_active_loans(session, member.id)
             if on_hands + len(book_ids) > plan.max_active_loans:
                 raise LoanLimitExceededError(
-                    f"За планом «{plan.name}» можна мати не більше {plan.max_active_loans} книг. "
+                    f"За планом '{plan.name}' можна мати не більше {plan.max_active_loans} книг. "
                     f"Зараз на руках: {on_hands}, запитано ще: {len(book_ids)}"
                 )
             debt = loan_repository.unpaid_fines_total(session, member.id)
@@ -94,11 +94,11 @@ class CirculationService:
                 if book is None:
                     raise NotFoundError(f"Книгу з id={book_id} не знайдено")
                 if loan_repository.member_has_book(session, member.id, book_id):
-                    raise InvalidStateError(f"Читач уже має примірник книги «{book.title}»")
+                    raise InvalidStateError(f"Читач уже має примірник книги '{book.title}'")
 
                 copy = self._take_copy(session, member.id, book_id, now)
                 if copy is None:
-                    raise BookUnavailableError(f"Немає вільних примірників книги «{book.title}»")
+                    raise BookUnavailableError(f"Немає вільних примірників книги '{book.title}'")
 
                 copy.status = CopyStatus.ON_LOAN
                 loan = Loan(
@@ -232,7 +232,7 @@ class CirculationService:
             plan = loan.member.plan
             if loan.renewals_count >= plan.max_renewals:
                 raise InvalidStateError(
-                    f"Вичерпано кількість продовжень за планом «{plan.name}»: {plan.max_renewals}"
+                    f"Вичерпано кількість продовжень за планом '{plan.name}': {plan.max_renewals}"
                 )
             if reservation_repository.has_waiting(session, loan.copy.book_id):
                 raise InvalidStateError("Цю книгу чекають інші читачі, продовження неможливе")
