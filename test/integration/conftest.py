@@ -20,6 +20,7 @@ from library.config import Settings
 from library.db import SessionFactory, create_db_engine, create_session_factory
 from library.migrate import apply_migrations, conninfo_from_settings
 from library.services.catalog_service import CatalogService
+from library.services.circulation_service import CirculationService
 
 # membership_plans не очищаються: це довідник із міграції 004.
 TABLES_TO_CLEAN = (
@@ -82,3 +83,8 @@ def clock():
 @pytest.fixture
 def catalog_service(session_factory: SessionFactory, clock) -> CatalogService:
     return CatalogService(session_factory, clock)
+
+
+@pytest.fixture
+def circulation_service(session_factory: SessionFactory, clock) -> CirculationService:
+    return CirculationService(session_factory, clock)
