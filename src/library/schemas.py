@@ -119,6 +119,11 @@ class MemberRead(BaseModel):
     is_active: bool
 
 
+class MemberDeactivationResult(BaseModel):
+    member: MemberRead
+    cancelled_reservations: int
+
+
 class MemberListItem(BaseModel):
     id: int
     card_number: str
