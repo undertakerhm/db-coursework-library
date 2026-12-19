@@ -22,6 +22,7 @@ services:
   app:
     build: .
     container_name: library-app
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
@@ -32,6 +33,19 @@ services:
       DB_USER: ${DB_USER:-library}
       DB_PASSWORD: ${DB_PASSWORD:-library}
       TEST_DB_NAME: ${TEST_DB_NAME:-library_test}
+    ports:
+      - "${APP_PORT:-8000}:8000"
+
+  # Тести запускаються окремо: docker compose run --rm tests
+  # Профіль "test" не дає цьому сервісу стартувати разом з docker compose up.
+  tests:
+    build: .
+    profiles: ["test"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *db-env
+    command: ["pytest"]
 
 volumes:
   pgdata:

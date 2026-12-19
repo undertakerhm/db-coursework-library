@@ -13,4 +13,7 @@ RUN pip install --no-cache-dir -r requirements-dev.txt
 
 COPY . .
 
-CMD ["python", "-m", "library.migrate", "--seed"]
+EXPOSE 8000
+
+# Під час старту: міграції, демо-дані (лише якщо база порожня), потім API.
+CMD ["sh", "-c", "python -m library.migrate --seed && uvicorn library.api.main:create_app --factory --host 0.0.0.0 --port 8000"]
