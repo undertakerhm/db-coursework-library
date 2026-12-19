@@ -23,7 +23,7 @@ def build_request(**overrides) -> BookCreate:
         "copy_price": Decimal("280.00"),
     }
     data.update(overrides)
-    return BookCreate(**data)
+    return BookCreate.model_validate(data)
 
 
 def test_book_is_created_with_all_related_entities(catalog_service, session_factory):

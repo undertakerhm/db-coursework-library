@@ -33,7 +33,7 @@ def new_member(**overrides) -> MemberCreate:
         "plan_code": "student",
     }
     data.update(overrides)
-    return MemberCreate(**data)
+    return MemberCreate.model_validate(data)
 
 
 class TestRegistration:
